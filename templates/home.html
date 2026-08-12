@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block title %}LearnHub | Online Learning Platform{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Learn anywhere. Grow everywhere.</span>
+      <h1>Build career-ready skills with expert-led learning.</h1>
+      <p>
+        Discover modern courses, practical projects, and guided coaching that help you grow faster
+        in today’s digital economy.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('courses') }}" class="btn btn-primary">Browse courses</a>
+        <a href="{{ url_for('profile') }}" class="btn btn-secondary">View profile</a>
+      </div>
+      <div class="hero-trust">
+        <span>Trusted by 120k+ learners</span>
+        <div class="stars" aria-label="User rating">★★★★★</div>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="panel-card">
+        <div class="mini-tag">Featured program</div>
+        <h3>UX Design Masterclass</h3>
+        <p>Hands-on lessons that help you design digital products users love.</p>
+        <div class="panel-meta">
+          <span>4.9 rating</span>
+          <span>6 weeks</span>
+        </div>
+        <div class="progress-track">
+          <span style="width: 74%"></span>
+        </div>
+        <div class="panel-footer">
+          <strong>74% complete</strong>
+          <a href="{{ url_for('course_detail', course_id='ui-ux-design') }}">Continue</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container stats-grid">
+    {% for stat in stats %}
+    <div class="stat-card">
+      <strong>{{ stat.value }}</strong>
+      <span>{{ stat.label }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Popular courses</span>
+        <h2>Explore what students are learning right now</h2>
+      </div>
+      <a href="{{ url_for('courses') }}" class="link-arrow">View all courses</a>
+    </div>
+
+    <div class="course-grid">
+      {% for course in courses %}
+      <article class="course-card">
+        <div class="course-image">
+          <img src="{{ course.image }}" alt="{{ course.title }}" />
+          <span class="badge">{{ course.badge }}</span>
+        </div>
+        <div class="course-body">
+          <div class="meta-row">
+            <span>{{ course.category }}</span>
+            <span>{{ course.level }}</span>
+          </div>
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.description }}</p>
+          <div class="rating-row">
+            <span>⭐ {{ course.rating }}</span>
+            <span>{{ course.students }} learners</span>
+          </div>
+          <div class="card-footer">
+            <strong>{{ course.price }}</strong>
+            <a href="{{ url_for('course_detail', course_id=course.id) }}">View details</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section muted-section">
+  <div class="container">
+    <div class="section-heading centered">
+      <span class="eyebrow">Why LearnHub</span>
+      <h2>Everything you need to learn with confidence</h2>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Career-focused paths</h3>
+        <p>Structured programs aligned with real-world skills employers value most.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👩‍🏫</div>
+        <h3>Mentors who teach</h3>
+        <p>Learn from experienced professionals sharing practical, actionable advice.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Track your growth</h3>
+        <p>Stay motivated with consistent progress, milestones, and measurable outcomes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading centered">
+      <span class="eyebrow">Student stories</span>
+      <h2>Success stories from our learners</h2>
+    </div>
+
+    <div class="testimonial-grid">
+      <blockquote class="testimonial-card">
+        “The courses are practical, well-structured, and helped me build portfolio-ready work in just a few weeks.”
+        <footer>
+          <strong>Sarah K.</strong>
+          <span>Product Designer</span>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial-card">
+        “I used LearnHub to transition into marketing analytics. The lessons made it easy to understand complex concepts.”
+        <footer>
+          <strong>Marcus T.</strong>
+          <span>Marketing Analyst</span>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial-card">
+        “The flexibility, guidance, and polished learning experience make it one of my favorite platforms.”
+        <footer>
+          <strong>Priya S.</strong>
+          <span>Frontend Developer</span>
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container cta-box">
+    <div>
+      <span class="eyebrow">Ready to start?</span>
+      <h2>Take the next step in your learning journey.</h2>
+    </div>
+    <a href="{{ url_for('courses') }}" class="btn btn-primary">Start learning</a>
+  </div>
+</section>
+{% endblock %}

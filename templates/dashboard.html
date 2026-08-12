@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | LearnHub{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container narrow text-center">
+    <span class="eyebrow">Dashboard</span>
+    <h1>Welcome back, {{ user.first_name or user.email }}</h1>
+    <p>This page is visible only after signing in. Continue your learning and track your progress.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-two">
+    <div class="dashboard-card">
+      <h2>Your account</h2>
+      <div class="profile-meta">
+        <div><strong>Name</strong><span>{{ user.first_name }} {{ user.last_name }}</span></div>
+        <div><strong>Email</strong><span>{{ user.email }}</span></div>
+        <div><strong>Joined</strong><span>{{ user.created_at.strftime('%b %d, %Y') if user.created_at else 'Today' }}</span></div>
+        <div><strong>Last login</strong><span>{{ user.last_login.strftime('%b %d, %Y %H:%M') if user.last_login else 'Just now' }}</span></div>
+      </div>
+    </div>
+
+    <div class="dashboard-card highlight-card">
+      <h2>Continue learning</h2>
+      <p>These courses are waiting for you. Head back to the catalog anytime to explore more.</p>
+      <div class="course-list-mini">
+        {% for course in courses %}
+        <div class="course-mini">
+          <div>
+            <strong>{{ course.title }}</strong>
+            <span>{{ course.next_lesson }}</span>
+          </div>
+          <a href="{{ url_for('course_detail', course_id=course.id) }}">Resume</a>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="dashboard-fake-action">
+        <a href="{{ url_for('dummy') }}" class="btn btn-secondary">Open private page</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

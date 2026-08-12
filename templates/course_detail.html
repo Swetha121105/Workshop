@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }} | LearnHub{% endblock %}
+
+{% block content %}
+<section class="course-hero">
+  <div class="container course-hero-grid">
+    <div class="course-hero-copy">
+      <span class="eyebrow">{{ course.category }}</span>
+      <h1>{{ course.title }}</h1>
+      <p>{{ course.description }}</p>
+      <div class="rating-row course-stats">
+        <span>⭐ {{ course.rating }}</span>
+        <span>{{ course.students }} learners</span>
+        <span>{{ course.duration }}</span>
+      </div>
+      <div class="course-actions">
+        <a href="{{ url_for('courses') }}" class="btn btn-secondary">Back to courses</a>
+        <a href="{{ url_for('enrolled_courses') }}" class="btn btn-primary">Enroll now</a>
+      </div>
+    </div>
+
+    <aside class="course-summary">
+      <img src="{{ course.image }}" alt="{{ course.title }}" />
+      <div class="summary-body">
+        <div class="summary-row">
+          <span>Instructor</span>
+          <strong>{{ course.instructor }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Language</span>
+          <strong>{{ course.language }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Level</span>
+          <strong>{{ course.level }}</strong>
+        </div>
+        <div class="summary-row price-row">
+          <span>Price</span>
+          <strong>{{ course.price }}</strong>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container detail-grid">
+    <div class="detail-panel">
+      <h2>What you'll learn</h2>
+      <ul class="check-list">
+        {% for outcome in course.outcomes %}
+        <li>{{ outcome }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="detail-panel">
+      <h2>Course curriculum</h2>
+      <ul class="lesson-list">
+        {% for lesson in course.lessons %}
+        <li>{{ lesson }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

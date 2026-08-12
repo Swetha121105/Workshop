@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found | LearnHub{% endblock %}
+
+{% block content %}
+<section class="section error-page">
+  <div class="container narrow text-center">
+    <span class="eyebrow">404</span>
+    <h1>Page not found</h1>
+    <p>The page you are looking for doesn’t exist or may have moved.</p>
+    <a href="{{ url_for('home') }}" class="btn btn-primary">Back to home</a>
+  </div>
+</section>
+{% endblock %}

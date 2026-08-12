@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses | LearnHub{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container narrow">
+    <span class="eyebrow">Course library</span>
+    <h1>Explore high-impact learning paths</h1>
+    <p>Choose a course that matches your interests, level, and learning goals.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-row">
+      <span class="filter-pill active">All</span>
+      <span class="filter-pill">Design</span>
+      <span class="filter-pill">Development</span>
+      <span class="filter-pill">Marketing</span>
+      <span class="filter-pill">Business</span>
+    </div>
+
+    <div class="course-grid catalog-grid">
+      {% for course in courses %}
+      <article class="course-card">
+        <div class="course-image">
+          <img src="{{ course.image }}" alt="{{ course.title }}" />
+          <span class="badge">{{ course.badge }}</span>
+        </div>
+        <div class="course-body">
+          <div class="meta-row">
+            <span>{{ course.category }}</span>
+            <span>{{ course.level }}</span>
+          </div>
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.description }}</p>
+          <div class="rating-row">
+            <span>⭐ {{ course.rating }}</span>
+            <span>{{ course.duration }}</span>
+          </div>
+          <div class="card-footer">
+            <strong>{{ course.price }}</strong>
+            <a href="{{ url_for('course_detail', course_id=course.id) }}">Learn more</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

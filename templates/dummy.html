@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Secret Page | LearnHub{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container narrow text-center">
+    <span class="eyebrow">Secret access</span>
+    <h1>Welcome to your private learning space</h1>
+    <p>This page is only visible to signed-in users.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container dashboard-card">
+    <h2>Protected content</h2>
+    <p>
+      Nice work! You have successfully signed in and are now viewing a protected page.
+      This page is only accessible after authentication.
+    </p>
+    <div class="profile-meta">
+      <div>
+        <strong>Signed in as</strong>
+        <span>{{ user.first_name }} {{ user.last_name }} ({{ user.email }})</span>
+      </div>
+      <div>
+        <strong>Last login</strong>
+        <span>{{ user.last_login.strftime('%b %d, %Y %H:%M') if user.last_login else 'Just now' }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | LearnHub{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container narrow">
+    <span class="eyebrow">Profile</span>
+    <h1>Welcome back, Alex</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container profile-layout">
+    <aside class="profile-card">
+      <div class="avatar">{{ (user.first_name or user.email)[0]|upper }}</div>
+      <h2>{{ user.first_name or user.email }}</h2>
+      <p>{{ user.get('bio', 'A lifelong learner building new skills.') }}</p>
+      <div class="profile-stats">
+        <div>
+          <strong>{{ courses|length }}</strong>
+          <span>Courses</span>
+        </div>
+        <div>
+          <strong>{{ user.get('progress', '—') }}%</strong>
+          <span>Progress</span>
+        </div>
+        <div>
+          <strong>{{ user.get('rating', '—') }}</strong>
+          <span>Rating</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="profile-main">
+      <div class="detail-panel">
+        <h2>About me</h2>
+        <p>
+          I’m passionate about design systems, visual storytelling, and building products that improve people’s daily lives.
+          I’m currently expanding my skill set with practical, portfolio-ready courses.
+        </p>
+      </div>
+
+      <div class="detail-panel">
+        <h2>Current learning</h2>
+        <div class="mini-list">
+          {% for course in courses %}
+          <div class="mini-item">
+            <div>
+              <strong>{{ course.title }}</strong>
+              <span>{{ course.next_lesson }}</span>
+            </div>
+            <span class="mini-progress">{{ course.progress }}%</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
